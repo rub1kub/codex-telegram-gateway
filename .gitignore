@@ -1,0 +1,11 @@
+# An allow-list, not a list of known secret filenames.
+# Never add live settings, captured URLs, keys, DPAPI blobs, backups or logs.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/gateway.py
+!/New-RoutingConfig.ps1
+!/Register-Gateway.ps1
+!/tests/
+!/tests/test_gateway.py
