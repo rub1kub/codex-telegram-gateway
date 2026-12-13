@@ -7,7 +7,9 @@ No services, drivers, proxy settings or existing files are changed.
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [string] $TelegramDirectory = (Join-Path $env:APPDATA 'Telegram Desktop'),
-    [string] $CodexLocation
+    [string] $CodexLocation,
+    [switch] $IncludeModrinth,
+    [string] $ModrinthDirectory = (Join-Path $env:LOCALAPPDATA 'Modrinth App')
 )
 $ErrorActionPreference = 'Stop'
 if (-not $CodexLocation) {
@@ -36,6 +38,12 @@ $pattern = Join-Path $packageDir.Parent.FullName 'OpenAI.Codex_*__2p2nqsd0c76g0\
 $appNames = @($pattern, $telegram)
 $updater = Join-Path $tgDir.FullName 'Updater.exe'
 if (Test-Path -LiteralPath $updater -PathType Leaf) { $appNames += $updater }
+if ($IncludeModrinth) {
+    # Match the native launcher only. Never add Java or the shared WebView2 runtime.
+    $launcher = Get-Item -LiteralPath (Join-Path $ModrinthDirectory 'Modrinth App.exe') -Force
+    if ($launcher.PSIsContainer) { throw 'Expected a Modrinth App.exe file.' }
+    $appNames += $launcher.FullName
+}
 
 $config = [ordered]@{
     logLevel = 'Error'

@@ -6,6 +6,8 @@
 !/README.md
 !/gateway.py
 !/New-RoutingConfig.ps1
+!/Set-ModrinthWebView.ps1
 !/Register-Gateway.ps1
 !/tests/
 !/tests/test_gateway.py
+!/tests/test_routing.ps1
